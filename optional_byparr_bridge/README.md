@@ -8,7 +8,7 @@
 
 ## Why This Exists
 
-Sites like `bt4gprx.com`, `1337x.to`, `extratorrent.st`, `torrentdownload.info`, `torlock.com`, `uindex.org`, `torrentquest.com`, and `damag.net` use Cloudflare Turnstile / JavaScript challenges. Standard Python `urllib.request` in qBittorrent's `helpers.py` cannot solve these challenges on its own.
+Sites like `bt4gprx.com`, `1337x.to`, `extratorrent.st`, `torrentdownload.info`, `uindex.org`, `torrentquest.com`, and `damag.net` use Cloudflare Turnstile / JavaScript challenges. Standard Python `urllib.request` in qBittorrent's `helpers.py` cannot solve these challenges on its own.
 
 `nova_core.py` (with `cf_helper.py` shim) provides a tiered fetcher:
 1. Direct fetch via `curl_cffi` TLS/HTTP2 browser impersonation (when installed) or `urllib`.
@@ -23,18 +23,15 @@ Sites like `bt4gprx.com`, `1337x.to`, `extratorrent.st`, `torrentdownload.info`,
 - [`nova_core.py`](./nova_core.py) — Shared HTTP/TLS/Byparr solver, mirror failover, UDP tracker scraper, and magnet enricher.
 - [`cf_helper.py`](./cf_helper.py) — Minimal drop-in shim exposing `retrieve_url`, `download_file`, and `get_download_headers` via `nova_core`.
 - [`requirements.txt`](./requirements.txt) — `beautifulsoup4>=4.12.0` (required by `btdirectory.py`, `damagnet.py`, `extratorrent.py`, `torrent9.py`, `x1337x.py`) and optional `curl_cffi>=0.7.0`.
-- `engines/` (`15` plugins):
+- `engines/` (`12` plugins):
   - `bt4g.py`
   - `btdirectory.py`
   - `damagnet.py`
   - `extratorrent.py`
-  - `eztv.py`
   - `therarbg.py`
-  - `torlock.py`
   - `torrent9.py`
   - `torrentdownload.py`
   - `torrentdownloads.py`
-  - `torrentfunk.py`
   - `torrentquest.py`
   - `uindex.py`
   - `x1337x.py`
@@ -44,7 +41,7 @@ Sites like `bt4gprx.com`, `1337x.to`, `extratorrent.st`, `torrentdownload.info`,
 
 ## Installation (Opt-In for Self-Hosted Users)
 
-1. Run **Byparr** on `http://127.0.0.1:8191` (see [`../../04_ThePhaseless_Byparr/`](../../04_ThePhaseless_Byparr/) for our concurrency-cap and `networkidle` timeout improvements).
+1. Run **Byparr** on `http://127.0.0.1:8191` (see [ThePhaseless/Byparr#474](https://github.com/ThePhaseless/Byparr/pull/474) for our concurrency-cap and `networkidle` timeout PR).
 2. Install Python dependencies into the Python environment used by qBittorrent `nova3`:
    ```bash
    pip install -r requirements.txt
