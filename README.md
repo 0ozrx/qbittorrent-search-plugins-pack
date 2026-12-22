@@ -1,13 +1,13 @@
-# Standalone Pure-Stdlib qBittorrent Search Plugins Pack (`26` Engines)
+# Standalone Pure-Stdlib qBittorrent Search Plugins Pack (`25` Engines)
 
-This package contains **26 pure Python 3 standard-library** qBittorrent search plugins inside [`engines/`](./engines/).
+This package contains **25 pure Python 3 standard-library** qBittorrent search plugins inside [`engines/`](./engines/).
 
 - **Zero external packages**: uses Python 3 standard library + qBittorrent's built-in `helpers.py` and `novaprinter.py` only.
 - **Zero external servers**: does **not** require Jackett, Prowlarr, FlareSolverr, or Byparr.
 - **Clean & Verified**:
   - Passed `ast.parse`, zero `SyntaxWarning`s (`python -W error::SyntaxWarning`), zero private passkeys or user data.
-  - Passed stock `nova2.py --capabilities` (`RC: 0`, empty `stderr`, all 26 capabilities enumerated).
-  - Verified live `search()` and `download_torrent()` across all `26/26` plugins (`< 3.5s` each).
+  - Passed stock `nova2.py --capabilities` (`RC: 0`, empty `stderr`, all capabilities enumerated).
+  - Properly licensed under GNU GPL v3 ([`LICENSE`](./LICENSE)), preserving upstream MIT / BSD-3-Clause notices per file.
 
 *(If you also run Byparr locally and want Cloudflare-gated engines like `1337x`, `bt4g`, `extratorrent`, `uindex`, etc., see the separate opt-in [`optional_byparr_bridge/`](./optional_byparr_bridge/) folder — keep that separate if publishing strictly stdlib plugins for the qBittorrent wiki!)*
 
@@ -30,7 +30,6 @@ This package contains **26 pure Python 3 standard-library** qBittorrent search p
 | `theblackholebay.py` | `https://theblackholebay.lol` | books, games, movies, music, software, tv | Standalone plugin (BSD 3-Clause header) |
 | `trovesearch.py` | `https://trovesearch.org` | all | Standalone plugin (BSD 3-Clause header) |
 | `torrentkitty.py` | `https://www.torrentkitty.tv` | all | Stdlib `HTMLParser` magnet index |
-| `eztvx.py` | `https://eztvx.to` | tv | Free Cinemeta IMDb lookup fallback + magnet guard |
 | `showrss.py` | `https://showrss.info` | tv | Stdlib XML RSS feed parser |
 | `torrentio.py` | `https://torrentio.strem.fun` | movies, tv | Public Stremio-style catalog aggregator |
 | `stremthru.py` | `https://stremthru.13377001.xyz` | movies, tv | Public StremThru Torz endpoint |
@@ -55,7 +54,10 @@ This package contains **26 pure Python 3 standard-library** qBittorrent search p
 
 ---
 
-## Publishing on GitHub & Submitting to the qBittorrent Wiki
+## License & Upstream Attribution
+
+This repository is licensed under **GNU GPL v3** (see [`LICENSE`](./LICENSE)). Individual MIT and BSD-3-Clause plugins preserve their original copyright holders and license headers inside each file (`BurningMop`, `dominc8`, `tolotp`).
+*(Note: our `eztvx.py` Cinemeta & magnet-URI fix is submitted directly via upstream PR [DrPurp/eztvx-qbittorrent-plugin#2](https://github.com/DrPurp/eztvx-qbittorrent-plugin/pull/2) rather than mirrored here.)*
 
 ### Direct qBittorrent Install (`Search` -> `Search plugins...` -> `Install a new one` -> `Web link`)
 
