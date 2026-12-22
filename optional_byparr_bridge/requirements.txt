@@ -1,0 +1,5 @@
+# Required by HTML-parsing bridge plugins (btdirectory, damagnet, extratorrent, torrent9, x1337x)
+beautifulsoup4>=4.12.0
+
+# Optional but recommended: TLS/HTTP2 impersonation in nova_core before falling back to Byparr
+curl_cffi>=0.7.0
