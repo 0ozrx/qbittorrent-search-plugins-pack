@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.png" alt="qbittorrent-search-plugins-pack" width="100%" />
+<img src="assets/hero.png" alt="qbittorrent-search-plugins-pack" width="100%" />
 
 <p>
   <a href="https://ko-fi.com/0ozrx"><img src="https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white" alt="Support on Ko-fi" /></a>
