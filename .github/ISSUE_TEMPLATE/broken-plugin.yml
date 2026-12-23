@@ -1,0 +1,34 @@
+name: "🔌 Broken Plugin / Domain Update"
+description: "Report a search plugin that changed its domain, HTML layout, or returns 0 results."
+title: "[Plugin]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: plugin
+    attributes:
+      label: "Plugin filename"
+      description: "Which file in engines/ or optional_byparr_bridge/engines/ is failing?"
+      placeholder: "e.g., engines/torrentgalaxy.py"
+    validations:
+      required: true
+  - type: input
+    id: query
+    attributes:
+      label: "Search query tested"
+      placeholder: "e.g., Inception"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "Error or new working mirror domain"
+      description: "Describe the error (`Connection error`, 0 results, timeout) and any known new mirror domain."
+    validations:
+      required: true
+  - type: checkboxes
+    id: env
+    attributes:
+      label: "Environment"
+      options:
+        - label: "Tested with standalone pure-stdlib plugin (`engines/`)"
+        - label: "Tested with optional Byparr bridge (`optional_byparr_bridge/`)"
