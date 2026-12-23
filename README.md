@@ -1,56 +1,31 @@
 <div align="center">
 
-<img src="assets/banner.png" alt="qBittorrent Search Plugins Pack" width="100%" />
+<img src="assets/banner.png" alt="qbittorrent-search-plugins-pack" width="100%" />
 
 <p>
+  <a href="https://ko-fi.com/0ozrx"><img src="https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white" alt="Support on Ko-fi" /></a>
   <a href="https://github.com/0ozrx/qbittorrent-search-plugins-pack/stargazers"><img src="https://img.shields.io/github/stars/0ozrx/qbittorrent-search-plugins-pack?style=flat-square&logo=github&color=eab308" alt="GitHub Stars" /></a>
-  <a href="https://github.com/0ozrx/qbittorrent-search-plugins-pack/commits/main"><img src="https://img.shields.io/github/last-commit/0ozrx/qbittorrent-search-plugins-pack?style=flat-square&color=22c55e" alt="Last Commit" /></a>
   <img src="https://img.shields.io/badge/Python-3.9%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.9+" />
   <img src="https://img.shields.io/badge/qBittorrent-4.6%2B%20%7C%205.x-2F67BA?style=flat-square&logo=qbittorrent&logoColor=white" alt="qBittorrent 4.6+ / 5.x" />
-  <img src="https://img.shields.io/badge/Pure--Stdlib-25%20Engines-10b981?style=flat-square" alt="25 Pure-Stdlib Engines" />
-  <img src="https://img.shields.io/badge/Byparr%20Bridge-12%20Engines-06b6d4?style=flat-square" alt="12 Optional Byparr Bridge Engines" />
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="License: GPL-3.0" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="GPL-3.0" /></a>
 </p>
 
-<h3>Fast, clean, drop-in search plugins for qBittorrent — built with zero bloat and tested end-to-end.</h3>
+**25 pure-stdlib qBittorrent search plugins (`engines/`)** + optional **12-engine Byparr bridge (`optional_byparr_bridge/`)**.  
+No Jackett, no Prowlarr, no pip installs, no passkeys.
 
-<p>
-  <a href="#-quick-install">⚡ Quick Install</a> •
-  <a href="#-25-pure-stdlib-plugins-engines">📦 25 Pure-Stdlib Plugins</a> •
-  <a href="#%EF%B8%8F-optional-byparr-cloudflare-bridge-12-engines">🛡️ Byparr Bridge (12)</a> •
-  <a href="#-architecture">🧭 Architecture</a> •
-  <a href="#-upstream-contributions">🚀 Upstream PRs</a> •
-  <a href="#%EF%B8%8F-license--attribution">⚖️ License</a>
-</p>
+[Install](#install) • [Plugins (25)](#pure-stdlib-plugins-25) • [Byparr Bridge (12)](#optional-byparr-bridge-12) • [Upstream PRs](#upstream-prs) • [Support](#support)
 
 </div>
 
 ---
 
-## ✨ Why This Pack?
+## Install
 
-Most community plugin lists break silently due to dead domains, unbounded pagination loops, missing dependencies, or Cloudflare challenges. Every engine in [`engines/`](./engines/) is:
+1. In **qBittorrent** -> **Search** -> **Search plugins...** -> **Install a new one** -> **Web link**.
+2. Paste any **[Download]** link from the tables below.
 
-- **100% Pure Python 3 Standard Library** (`helpers.py` + `novaprinter.py` only — **no** `pip install`, **no** Jackett/Prowlarr needed).
-- **Drop-In Verified**: tested directly against stock qBittorrent `nova2.py --capabilities`, `python -W error::SyntaxWarning`, and live `search()` / `download_torrent()` runs.
-- **Built for Rare, Classic & Broad Coverage**: JSON/XML APIs & clean `HTMLParser` scrapers covering mainstream movies/TV, rare archive cinema (`archive.org`, `rarbgdump`, `knaben`), Stremio endpoints, anime, and Spanish/Russian trackers.
-- **Clean & Privacy-Safe**: zero personal cookies, zero third-party passkey trackers, bounded pagination to avoid timeouts.
-
-> 💡 **Want Cloudflare-gated sites (`1337x`, `bt4g`, `extratorrent`, `uindex`, etc.) too?**  
-> Keep pure-stdlib installs clean, or opt into the separate self-hosted [`optional_byparr_bridge/`](./optional_byparr_bridge/) companion bundle powered by **Byparr**.
-
----
-
-## ⚡ Quick Install
-
-### Option A — 1-Click Direct URL in qBittorrent GUI (Recommended)
-1. Open **qBittorrent** -> **Search** tab -> **Search plugins...** (bottom right).
-2. Click **Install a new one** -> **Web link**.
-3. Copy any **[📥 Install Link]** from the tables below and paste it directly!
-
-### Option B — Install All 25 Pure-Stdlib Engines via Terminal
 <details>
-<summary><b>Click to expand Windows PowerShell / Linux / macOS one-liners</b></summary>
+<summary><b>Terminal batch install (Windows / Linux / macOS)</b></summary>
 
 **Windows (PowerShell):**
 ```powershell
@@ -72,105 +47,82 @@ tar -xz --strip-components=2 -C "$ENG_DIR" "qbittorrent-search-plugins-pack-main
 
 ---
 
-## 📦 25 Pure-Stdlib Plugins (`engines/`)
+## Pure-Stdlib Plugins (`25`)
 
-> Zero dependencies outside Python 3 stdlib + stock `helpers.py` / `novaprinter.py`. Safe to mix directly into any qBittorrent setup.
+Python 3 stdlib + qBittorrent `helpers.py` / `novaprinter.py` only. Tested with `nova2.py --capabilities` and `-W error::SyntaxWarning`.
 
-### 🎬 Movies, TV, Rare Archive & Multi-Source (`17`)
+### General, Movies, TV & Archives (`17`)
 
-| Engine | Target Site | Version | Categories | Install Link | Compatibility & Notes |
-| --- | --- | :---: | --- | :---: | --- |
-| 🌐 **BitSearch** | `bitsearch.eu` | `2.0` | `all` `movies` `tv` `anime` `music` `games` `books` `software` | [📥 Install](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/bitsearch.py) | ✔️ qbt 4.6+ / 5.x • Official JSON API (`page 1..3`) |
-| 🌐 **FileMood** | `filemood.com` | `1.2` | `all` | [📥 Install](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/filemood.py) | ✔️ qbt 4.6+ / 5.x • Clean public trackers (passkey removed); 1 page/search |
-| 🌐 **Internet Archive** | `archive.org` | `2.1` | `all` `movies` `tv` | [📥 Install](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/internetarchive.py) | ✔️ qbt 4.6+ / 5.x • Archive.org JSON API; great for rare & classic films |
-| 🌐 **KickassTorrents** | `katcr.to` | `1.3` | `all` `movies` `tv` `anime` `music` `games` `software` | [📥 Install](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/kickasstorrents.py) | ✔️ qbt 4.6+ / 5.x • Parallel magnet resolver + bounded pagination |
-| 🌐 **Knaben** | `knaben.org` | `2.1` | `all` `movies` `tv` | [📥 Install](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/knaben.py) | ✔️ qbt 4.6+ / 5.x • Official multi-tracker JSON POST API |
-| 🌐 **LimeTorrents** | `limetorrents.lol` | `1.3` | `all` `movies` `tv` `anime` `music` `games` `software` | [📥 Install](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/limetorrents.py) | ✔️ qbt 4.6+ / 5.x • Stdlib `HTMLParser` + detail magnet fallback |
-| 🌐 **Peerflix** | `addon.peerflix.mov` | `1.0` | `all` `movies` `tv` | [📥 Install](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/peerflix.py) | ✔️ qbt 5.1.x / Python 3.9+ • Cinemeta + Peerflix JSON (EN/ES) |
-| 🌐 **RARBG Dump** | `rarbgdump.com` | `1.00` | `all` `movies` `tv` | [📥 Install](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/rarbgdump.py) | ✔️ qbt 4.6+ / 5.x • Public RARBG archive mirror API |
-| 🌐 **showRSS** | `showrss.info` | `2.0` | `all` `tv` | [📥 Install](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/showrss.py) | ✔️ qbt 4.6+ / 5.x • Stdlib XML RSS feed parser (recent TV releases) |
-| 🌐 **SolidTorrents** | `solidtorrents.eu` | `3.0` | `all` `movies` `tv` `anime` `music` `games` `books` `software` | [📥 Install](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/solidtorrents.py) | ✔️ qbt 4.6+ / 5.x • Note: shares backend index with `bitsearch.eu` |
-| 🌐 **StremThru Torz** | `stremthru.13377001.xyz` | `1.0` | `all` `movies` `tv` | [📥 Install](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/stremthru.py) | ✔️ qbt 5.1.x / Python 3.9+ • Cinemeta + StremThru JSON endpoint |
-| 🌐 **The Black Hole Bay** | `theblackholebay.lol` | `1.0` | `all` `movies` `tv` `music` `games` `books` `software` | [📥 Install](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/theblackholebay.py) | ✔️ qbt 5.1.x / Python 3.9+ • Pure stdlib (BSD-3-Clause) |
-| 🌐 **TorrentGalaxy** | `torrentgalaxy.one` | `1.1` | `all` `movies` `tv` `anime` `music` `games` `books` `software` | [📥 Install](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/torrentgalaxy.py) | ✔️ qbt 4.6+ / 5.x • Updated domain + bounded HTML parser |
-| 🌐 **Torrentio** | `torrentio.strem.fun` | `1.0` | `all` `movies` `tv` | [📥 Install](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/torrentio.py) | ✔️ qbt 5.1.x / Python 3.9+ • Cinemeta + public Stremio JSON API |
-| 🌐 **TorrentKitty** | `torrentkitty.tv` | `2.2` | `all` | [📥 Install](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/torrentkitty.py) | ✔️ qbt 4.6+ / 5.x • Stdlib `HTMLParser` DHT/magnet index |
-| 🌐 **TorrentsDB** | `torrentsdb.com` | `1.0` | `all` `movies` `tv` | [📥 Install](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/torrentsdb.py) | ✔️ qbt 5.1.x / Python 3.9+ • Public TorrentsDB JSON endpoint |
-| 🌐 **Trove Search** | `trovesearch.org` | `1.0` | `all` | [📥 Install](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/trovesearch.py) | ✔️ qbt 5.1.x / Python 3.9+ • Pure stdlib (BSD-3-Clause) |
+| Engine | Site | Link | Notes |
+| --- | --- | :---: | --- |
+| **BitSearch** | `bitsearch.eu` | [📥 Download](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/bitsearch.py) | `v2.0` • JSON API (`page 1..3`) |
+| **FileMood** | `filemood.com` | [📥 Download](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/filemood.py) | `v1.2` • Passkey tracker removed; 1 page/search |
+| **Internet Archive** | `archive.org` | [📥 Download](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/internetarchive.py) | `v2.1` • Rare & public-domain films JSON API |
+| **KickassTorrents** | `katcr.to` | [📥 Download](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/kickasstorrents.py) | `v1.3` • Parallel magnet resolver |
+| **Knaben** | `knaben.org` | [📥 Download](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/knaben.py) | `v2.1` • Multi-tracker JSON POST API |
+| **LimeTorrents** | `limetorrents.lol` | [📥 Download](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/limetorrents.py) | `v1.3` • `HTMLParser` + magnet fallback |
+| **Peerflix** | `addon.peerflix.mov` | [📥 Download](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/peerflix.py) | `v1.0` • EN/ES Stremio JSON endpoint |
+| **RARBG Dump** | `rarbgdump.com` | [📥 Download](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/rarbgdump.py) | `v1.00` • Public RARBG mirror API |
+| **showRSS** | `showrss.info` | [📥 Download](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/showrss.py) | `v2.0` • TV XML RSS feed |
+| **SolidTorrents** | `solidtorrents.eu` | [📥 Download](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/solidtorrents.py) | `v3.0` • Shares backend with `bitsearch.eu` |
+| **StremThru Torz** | `stremthru.13377001.xyz` | [📥 Download](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/stremthru.py) | `v1.0` • Cinemeta + StremThru JSON |
+| **The Black Hole Bay** | `theblackholebay.lol` | [📥 Download](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/theblackholebay.py) | `v1.0` • BSD-3-Clause standalone |
+| **TorrentGalaxy** | `torrentgalaxy.one` | [📥 Download](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/torrentgalaxy.py) | `v1.1` • Updated domain & parser |
+| **Torrentio** | `torrentio.strem.fun` | [📥 Download](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/torrentio.py) | `v1.0` • Cinemeta + Stremio JSON |
+| **TorrentKitty** | `torrentkitty.tv` | [📥 Download](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/torrentkitty.py) | `v2.2` • `HTMLParser` magnet index |
+| **TorrentsDB** | `torrentsdb.com` | [📥 Download](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/torrentsdb.py) | `v1.0` • TorrentsDB JSON endpoint |
+| **Trove Search** | `trovesearch.org` | [📥 Download](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/trovesearch.py) | `v1.0` • BSD-3-Clause standalone |
 
----
+### Spanish & Russian (`4`)
 
-### 🌍 Regional Trackers — Spanish & Russian (`4`)
+| Engine | Site | Link | Notes |
+| --- | --- | :---: | --- |
+| **DivxTotal** | `divxtotal.foo` | [📥 Download](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/divxtotal.py) | `v2.0` • MIT • Spanish `.torrent` links |
+| **BigFANGroup** | `bigfangroup.org` | [📥 Download](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/bigfangroup.py) | `v2.0` • `cp1251` + mirror failover |
+| **MegaPeer** | `megapeer.vip` | [📥 Download](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/megapeer.py) | `v2.0` • `cp1251` + mirror failover |
+| **NoNaMe Club** | `nnmclub.to` | [📥 Download](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/nonameclub.py) | `v2.0` • `POST cp1251` + mirror failover |
 
-| Engine | Target Site | Version | Categories | Install Link | Compatibility & Notes |
-| --- | --- | :---: | --- | :---: | --- |
-| 🇪🇸 **DivxTotal** | `divxtotal.foo` | `2.0` | `all` `movies` `tv` | [📥 Install](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/divxtotal.py) | ✔️ MIT License • Spanish catalog; resolves base64 `.torrent` links |
-| 🇷🇺 **BigFANGroup** | `bigfangroup.org` | `2.0` | `all` `movies` `tv` | [📥 Install](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/bigfangroup.py) | ✔️ `windows-1251` AJAX search + mirror failover + `.torrent` |
-| 🇷🇺 **MegaPeer** | `megapeer.vip` | `2.0` | `all` `movies` `tv` | [📥 Install](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/megapeer.py) | ✔️ `windows-1251` parser + mirror failover + `.torrent` |
-| 🇷🇺 **NoNaMe Club** | `nnmclub.to` | `2.0` | `all` `movies` `tv` | [📥 Install](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/nonameclub.py) | ✔️ `POST cp1251` tracker search + mirror failover + `.torrent` |
+### Anime (`4`)
 
----
-
-### ⛩️ Anime Specialists (`4`)
-
-| Engine | Target Site | Version | Categories | Install Link | Compatibility & Notes |
-| --- | --- | :---: | --- | :---: | --- |
-| 🌐 **Anibt** | `anibt.net` | `1.0` | `all` `anime` `books` `music` | [📥 Install](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/anibt.py) | ✔️ Pure stdlib XML feed; avoids Win10 TLS 1.3 gap |
-| 🌐 **Anime Tosho** | `animetosho.net` | `1.0` | `all` `anime` | [📥 Install](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/animetosho.py) | ✔️ Direct HTML feed avoids API challenge loop |
-| 🌐 **SeaDex** | `seadex.moe` | `1.00` | `all` `anime` | [📥 Install](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/seadex.py) | ✔️ Curated canonical anime releases (`seadex.moe` API) |
-| 🌐 **Tsukihime** | `tsukihime.org` | `1.01` | `all` `anime` | [📥 Install](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/tsukihime.py) | ✔️ MIT License (`dominc8`) • Concurrent magnet resolution |
+| Engine | Site | Link | Notes |
+| --- | --- | :---: | --- |
+| **Anibt** | `anibt.net` | [📥 Download](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/anibt.py) | `v1.0` • XML feed |
+| **Anime Tosho** | `animetosho.net` | [📥 Download](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/animetosho.py) | `v1.0` • Direct HTML parser |
+| **SeaDex** | `seadex.moe` | [📥 Download](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/seadex.py) | `v1.00` • Canonical anime releases |
+| **Tsukihime** | `tsukihime.org` | [📥 Download](https://raw.githubusercontent.com/0ozrx/qbittorrent-search-plugins-pack/main/engines/tsukihime.py) | `v1.01` • MIT (`dominc8`) • Parallel magnets |
 
 ---
 
-## 🧭 Architecture
+## Optional Byparr Bridge (`12`)
 
-```mermaid
-flowchart LR
-    QBT["qBittorrent (nova3)"] --> STD["25 Pure-Stdlib Plugins (engines/)"]
-    QBT -. "Optional Opt-In" .-> BRG["Optional Byparr Bridge (12 Engines)"]
-    STD -->|"Direct urllib / JSON / XML"| WEB["Public Trackers & APIs"]
-    BRG -->|"Tier 1: TLS + cf_cookies.json (45m)"| CF["Cloudflare-Gated Sites"]
-    BRG -->|"Tier 2 Fallback (http://127.0.0.1:8191/v1)"| BYP["Local Byparr Browser Solver"]
-    BYP --> CF
-```
+For Cloudflare-gated sites (`1337x`, `bt4g`, `btdirectory`, `damagnet`, `extratorrent`, `therarbg`, `torrent9`, `torrentdownload`, `torrentdownloads`, `torrentquest`, `uindex`, plus `megasearch`), see **[`optional_byparr_bridge/`](./optional_byparr_bridge/README.md)**. Requires local **Byparr** (`127.0.0.1:8191/v1`) and `pip install -r optional_byparr_bridge/requirements.txt`.
 
 ---
 
-## 🛡️ Optional Byparr Cloudflare Bridge (`12` Engines)
+## Upstream PRs
 
-Sites behind Cloudflare Turnstile (`1337x`, `bt4g`, `btdirectory`, `damagnet`, `extratorrent`, `therarbg`, `torrent9`, `torrentdownload`, `torrentdownloads`, `torrentquest`, `uindex`) cannot be solved by stock `urllib`.
-
-They live cleanly separated in **[`optional_byparr_bridge/`](./optional_byparr_bridge/)**:
-- Powered by `nova_core.py` + `cf_helper.py` (`45`-minute `cf_cookies.json` cache, mirror failover, BEP-15 UDP live tracker scraper) + optional `megasearch.py` InfoHash-merging aggregator.
-- **Prerequisites:** Local **Byparr** (or FlareSolverr API on `127.0.0.1:8191/v1`) + `pip install -r optional_byparr_bridge/requirements.txt`.
-- 👉 Read the full setup guide in **[`optional_byparr_bridge/README.md`](./optional_byparr_bridge/README.md)**.
-
----
-
-## 🚀 Upstream Contributions
-
-Fixes and optimizations from this pack have also been contributed upstream to the original projects:
-
-| Target Project | Contribution | Link |
+| Repo | Scope | Link |
 | --- | --- | --- |
-| **qBittorrent Official Wiki** | Added `15` new verified pure-stdlib plugins (`Unofficial-search-plugins.mediawiki`) | [qbittorrent/search-plugins#554](https://github.com/qbittorrent/search-plugins/pull/554) |
-| **Byparr** | `MAX_CONCURRENT_BROWSERS` cap & `NETWORKIDLE_TIMEOUT_MS` tail cap + tests | [ThePhaseless/Byparr#474](https://github.com/ThePhaseless/Byparr/pull/474) |
-| **LightDestory** | 5 focused fix PRs (`bitsearch`, `torrentgalaxy`, `kickasstorrents`, `limetorrents`, `filemood`) | [#44](https://github.com/LightDestory/qBittorrent-Search-Plugins/pull/44) • [#45](https://github.com/LightDestory/qBittorrent-Search-Plugins/pull/45) • [#46](https://github.com/LightDestory/qBittorrent-Search-Plugins/pull/46) • [#47](https://github.com/LightDestory/qBittorrent-Search-Plugins/pull/47) • [#48](https://github.com/LightDestory/qBittorrent-Search-Plugins/pull/48) |
-| **BurningMop** | Rewrote `bitsearch.py` (`bitsearch.eu` API) & `divxtotal.py` (`divxtotal.foo`) under MIT | [BurningMop/qBittorrent-Search-Plugins#44](https://github.com/BurningMop/qBittorrent-Search-Plugins/pull/44) |
-| **DrPurp** | Cinemeta IMDb fallback + magnet `download_torrent()` safety for `eztvx.py` | [DrPurp/eztvx-qbittorrent-plugin#2](https://github.com/DrPurp/eztvx-qbittorrent-plugin/pull/2) |
+| `qbittorrent/search-plugins` | 15 new plugins on wiki | [#554](https://github.com/qbittorrent/search-plugins/pull/554) |
+| `ThePhaseless/Byparr` | Browser concurrency & `networkidle` caps | [#474](https://github.com/ThePhaseless/Byparr/pull/474) |
+| `LightDestory/qBittorrent-Search-Plugins` | 5 individual fix PRs | [#44](https://github.com/LightDestory/qBittorrent-Search-Plugins/pull/44) • [#45](https://github.com/LightDestory/qBittorrent-Search-Plugins/pull/45) • [#46](https://github.com/LightDestory/qBittorrent-Search-Plugins/pull/46) • [#47](https://github.com/LightDestory/qBittorrent-Search-Plugins/pull/47) • [#48](https://github.com/LightDestory/qBittorrent-Search-Plugins/pull/48) |
+| `BurningMop/qBittorrent-Search-Plugins` | `bitsearch` API & `divxtotal.foo` (MIT) | [#44](https://github.com/BurningMop/qBittorrent-Search-Plugins/pull/44) |
+| `DrPurp/eztvx-qbittorrent-plugin` | Cinemeta IMDb fallback + magnet fix | [#2](https://github.com/DrPurp/eztvx-qbittorrent-plugin/pull/2) |
 
 ---
 
-## 🤝 Contributing & Reporting Broken Sites
+## Support
 
-Found a site that changed its domain or HTML layout?
-- Open an issue using [`.github/ISSUE_TEMPLATE/broken-plugin.yml`](./.github/ISSUE_TEMPLATE/broken-plugin.yml) or read [`CONTRIBUTING.md`](./CONTRIBUTING.md) before opening a Pull Request.
-- If you find this pack helpful for rare films, classic archives, or daily searches, consider leaving a **⭐ Star** so more qBittorrent users can discover it!
+If this saved you time fixing dead search plugins or hunting for rare releases:
+
+<p>
+  <a href="https://ko-fi.com/0ozrx"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" /></a>
+</p>
+
+Broken plugin or mirror update? [Open an issue](https://github.com/0ozrx/qbittorrent-search-plugins-pack/issues/new/choose) or leave a ⭐ Star.
 
 ---
 
-## ⚖️ License & Attribution
+## License
 
-Licensed under **GNU GPL v3** ([`LICENSE`](./LICENSE)).  
-Individual MIT and BSD-3-Clause plugins preserve their original copyright holders and headers inside each file (`BurningMop`, `dominc8`, `tolotp`).  
-*(Note: our `eztvx.py` fix for `DrPurp` is contributed strictly via [DrPurp/eztvx-qbittorrent-plugin#2](https://github.com/DrPurp/eztvx-qbittorrent-plugin/pull/2) rather than mirrored here.)*
+**GNU GPL v3** ([`LICENSE`](./LICENSE)). Upstream MIT (`BurningMop`, `dominc8`, `tolotp`) and BSD-3-Clause headers are preserved inside each file.
