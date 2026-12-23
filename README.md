@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="qBittorrent Search Plugins Pack" width="100%" />
+<img src="assets/banner.png" alt="qBittorrent Search Plugins Pack" width="100%" />
 
 <p>
-  <a href="https://github.com/0ozrx/qbittorrent-search-plugins-pack/stargazers"><img src="https://img.shields.io/github/stars/0ozrx/qbittorrent-search-plugins-pack?style=for-the-badge&logo=github&color=eab308" alt="GitHub Stars" /></a>
-  <a href="https://github.com/0ozrx/qbittorrent-search-plugins-pack/commits/main"><img src="https://img.shields.io/github/last-commit/0ozrx/qbittorrent-search-plugins-pack?style=for-the-badge&color=22c55e" alt="Last Commit" /></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge" alt="License: GPL-3.0" /></a>
-  <img src="https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.9+" />
-  <img src="https://img.shields.io/badge/qBittorrent-v4.6%2B%20%7C%20v5.x-2F67BA?style=for-the-badge&logo=qbittorrent&logoColor=white" alt="qBittorrent v4.6+ / v5.x" />
-  <img src="https://img.shields.io/badge/Pure--Stdlib%20Engines-25-10b981?style=for-the-badge" alt="25 Pure-Stdlib Engines" />
-  <img src="https://img.shields.io/badge/Optional%20Byparr%20Bridge-12-06b6d4?style=for-the-badge" alt="12 Optional Byparr Bridge Engines" />
+  <a href="https://github.com/0ozrx/qbittorrent-search-plugins-pack/stargazers"><img src="https://img.shields.io/github/stars/0ozrx/qbittorrent-search-plugins-pack?style=flat-square&logo=github&color=eab308" alt="GitHub Stars" /></a>
+  <a href="https://github.com/0ozrx/qbittorrent-search-plugins-pack/commits/main"><img src="https://img.shields.io/github/last-commit/0ozrx/qbittorrent-search-plugins-pack?style=flat-square&color=22c55e" alt="Last Commit" /></a>
+  <img src="https://img.shields.io/badge/Python-3.9%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.9+" />
+  <img src="https://img.shields.io/badge/qBittorrent-4.6%2B%20%7C%205.x-2F67BA?style=flat-square&logo=qbittorrent&logoColor=white" alt="qBittorrent 4.6+ / 5.x" />
+  <img src="https://img.shields.io/badge/Pure--Stdlib-25%20Engines-10b981?style=flat-square" alt="25 Pure-Stdlib Engines" />
+  <img src="https://img.shields.io/badge/Byparr%20Bridge-12%20Engines-06b6d4?style=flat-square" alt="12 Optional Byparr Bridge Engines" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="License: GPL-3.0" /></a>
 </p>
 
 <h3>Fast, clean, drop-in search plugins for qBittorrent — built with zero bloat and tested end-to-end.</h3>
