@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" width="960" height="220" role="img" aria-label="qBittorrent Search Plugins Pack">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="55%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#22d3ee" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.06" />
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="220" rx="18" fill="url(#bg)" stroke="#1e293b" stroke-width="2" />
+  <circle cx="845" cy="55" r="110" fill="url(#glow)" />
+  <circle cx="115" cy="175" r="95" fill="url(#glow)" />
+  <rect x="0" y="0" width="960" height="5" rx="3" fill="url(#accent)" />
+
+  <!-- Search + node icon -->
+  <g transform="translate(56, 54)">
+    <rect width="108" height="108" rx="22" fill="#0f172a" stroke="url(#accent)" stroke-width="2.5" />
+    <circle cx="48" cy="48" r="22" fill="none" stroke="#38bdf8" stroke-width="5" />
+    <line x1="64" y1="64" x2="84" y2="84" stroke="#10b981" stroke-width="6" stroke-linecap="round" />
+    <circle cx="48" cy="48" r="6" fill="#22d3ee" />
+  </g>
+
+  <!-- Title & subtitle -->
+  <text x="192" y="88" font-family="Segoe UI, Ubuntu, Helvetica Neue, Arial, sans-serif" font-size="34" font-weight="700" fill="#f8fafc" letter-spacing="-0.5">
+    qBittorrent Search Plugins Pack
+  </text>
+  <text x="192" y="122" font-family="Segoe UI, Ubuntu, Helvetica Neue, Arial, sans-serif" font-size="16" fill="#94a3b8">
+    25 Pure-Stdlib Search Engines  •  Zero External Dependencies  •  Optional Byparr Cloudflare Bridge
+  </text>
+
+  <!-- Feature pills -->
+  <g transform="translate(192, 145)" font-family="Segoe UI, Ubuntu, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600">
+    <rect x="0" y="0" width="136" height="32" rx="16" fill="#0f293a" stroke="#0284c7" stroke-width="1.2" />
+    <text x="68" y="21" text-anchor="middle" fill="#7dd3fc">Python 3.9+ Stdlib</text>
+
+    <rect x="148" y="0" width="150" height="32" rx="16" fill="#0a2e25" stroke="#059669" stroke-width="1.2" />
+    <text x="223" y="21" text-anchor="middle" fill="#6ee7b7">qBittorrent 4.6 / 5.x</text>
+
+    <rect x="310" y="0" width="156" height="32" rx="16" fill="#1e1b4b" stroke="#6366f1" stroke-width="1.2" />
+    <text x="388" y="21" text-anchor="middle" fill="#c7d2fe">Films • Archive • Anime</text>
+
+    <rect x="478" y="0" width="110" height="32" rx="16" fill="#1e293b" stroke="#475569" stroke-width="1.2" />
+    <text x="533" y="21" text-anchor="middle" fill="#cbd5e1">GPL-3.0</text>
+  </g>
+</svg>
